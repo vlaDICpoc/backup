@@ -1,7 +1,7 @@
-﻿for ($i = 1; $i -le 20; $i++) {
-    Write-Host "Запуск №$i"
-
-    & ".\backup.ps1"
-
-    Start-Sleep -Seconds 2
-}
+#requires -Version 5.1
+<#
+.SYNOPSIS
+Preserves the legacy entry point and propagates the backup exit code.
+#>
+& "$PSScriptRoot\backup.ps1"
+exit $LASTEXITCODE
